@@ -3,9 +3,11 @@
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import { SignInButton, UserButton, useAuth } from '@clerk/nextjs';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { isLoaded, isSignedIn } = useAuth();
 
   const navLinks = [
     { name: 'Home', href: '/' },
@@ -41,6 +43,20 @@ const Header = () => {
             >
               Book Now
             </Link>
+
+            <div className="ml-4 pl-4 border-l border-gray-200 min-w-[80px] flex justify-end">
+              {isLoaded && (
+                isSignedIn ? (
+                  <UserButton />
+                ) : (
+                  <SignInButton mode="modal">
+                    <button className="text-sm font-medium text-amber-800 hover:text-amber-900 transition-colors uppercase tracking-widest">
+                      Sign In
+                    </button>
+                  </SignInButton>
+                )
+              )}
+            </div>
           </nav>
 
           <div className="md:hidden flex items-center">
@@ -75,6 +91,22 @@ const Header = () => {
             >
               Book Now
             </Link>
+            <div className="px-3 py-2 pt-4 border-t border-gray-100">
+              {isLoaded && (
+                isSignedIn ? (
+                  <div className="flex items-center space-x-2">
+                    <UserButton />
+                    <span className="text-sm font-medium text-gray-700">Account</span>
+                  </div>
+                ) : (
+                  <SignInButton mode="modal">
+                    <button className="text-base font-medium text-amber-800 uppercase tracking-widest">
+                      Sign In
+                    </button>
+                  </SignInButton>
+                )
+              )}
+            </div>
           </div>
         </div>
       )}

@@ -2,6 +2,14 @@
 
 A luxury hotel website built with Next.js 15, Clerk, and Supabase.
 
+## Authentication & Database Setup
+
+### Clerk Configuration
+1. In your Clerk Dashboard, go to **JWT Templates**.
+2. Create a new template named `supabase`.
+3. Set the signing algorithm to **RS256** (default).
+4. This template allows Clerk to provide a JWT that Supabase can verify, enabling Row Level Security (RLS).
+
 ## Tech Stack
 - **Framework:** Next.js 15 (App Router)
 - **Styling:** Tailwind CSS, Framer Motion
